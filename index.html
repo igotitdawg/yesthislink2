@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>i love you popo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #16050c;
+  --red: #ff2442;
+  --pink: #ff8fc8;
+  --shade: #5a0b22;
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #16050c; --red: #ff2442; --pink: #ff8fc8; --shade: #5a0b22; }
+}
+:root[data-theme="dark"] { --bg: #16050c; --red: #ff2442; --pink: #ff8fc8; --shade: #5a0b22; }
+
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 32px);
+  padding: 0 5vw;
+  box-sizing: border-box;
+  text-align: center;
+}
+.heart {
+  width: clamp(44px, 9vw, 72px);
+  height: auto;
+  shape-rendering: crispEdges;
+  animation: beat 1.2s steps(1) infinite;
+}
+@keyframes beat {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.18); }
+}
+h1 {
+  margin: 0;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-weight: 400;
+  font-size: clamp(13px, 5.4vw, 46px);
+  line-height: 1.6;
+  letter-spacing: 0;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+h1 span { text-shadow: 0.1em 0.1em 0 var(--shade); }
+h1 .r { color: var(--red); }
+h1 .p { color: var(--pink); }
+@media (prefers-reduced-motion: reduce) { .heart { animation: none; } }
+</style>
+</head>
+<body>
+<svg class="heart" viewBox="0 0 9 8" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="pixel heart">
+  <g fill="#ff2442">
+    <rect x="1" y="0" width="2" height="1"/><rect x="6" y="0" width="2" height="1"/>
+    <rect x="0" y="1" width="4" height="1"/><rect x="5" y="1" width="4" height="1"/>
+    <rect x="0" y="2" width="9" height="1"/>
+    <rect x="0" y="3" width="9" height="1"/>
+    <rect x="1" y="4" width="7" height="1"/>
+    <rect x="2" y="5" width="5" height="1"/>
+    <rect x="3" y="6" width="3" height="1"/>
+    <rect x="4" y="7" width="1" height="1"/>
+  </g>
+  <g fill="#ff8fc8">
+    <rect x="1" y="1" width="1" height="1"/>
+    <rect x="1" y="2" width="1" height="1"/>
+  </g>
+</svg>
+<h1 id="msg" aria-label="i love you popo">i love you popo</h1>
+<script>
+(function () {
+  var el = document.getElementById("msg");
+  var text = "i love you popo";
+  var n = 0, out = "";
+  for (var i = 0; i < text.length; i++) {
+    var c = text.charAt(i);
+    if (c === " ") { out += " "; continue; }
+    out += '<span class="' + (n % 2 === 0 ? "r" : "p") + '" aria-hidden="true">' + c + "</span>";
+    n++;
+  }
+  el.innerHTML = out;
+})();
+</script>
+</body>
+</html>
